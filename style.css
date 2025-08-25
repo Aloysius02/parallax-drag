@@ -1,0 +1,280 @@
+/* ------------------------------
+   Global Reset & Base Styles
+------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Quantico", sans-serif;
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ------------------------------
+   Loader
+------------------------------- */
+.loader {
+  position: absolute;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000;
+  font-size: 3rem;
+  opacity: 1;
+}
+
+/* ------------------------------
+   Grid Layout
+------------------------------- */
+.grid-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  opacity: 1;
+}
+
+.grid {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 20px;
+  width: 130%;
+  height: 130%;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+
+.grid .box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.grid .box div {
+  width: 100%;
+  height: 100%;
+  border: 1px solid transparent;
+}
+
+.grid .box img,
+.slide div img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.center img {
+  transform: scale(2);
+  will-change: transform;
+}
+
+/* ------------------------------
+   Project Section
+------------------------------- */
+.project {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  opacity: 1;
+}
+
+.project h1 {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  font-size: 4rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* ------------------------------
+   Slider
+------------------------------- */
+.slider-container {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  user-select: none;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  height: 400px;
+  width: fit-content;
+  transform: translateX(0);
+  will-change: transform;
+  cursor: grab;
+}
+
+.slider {
+  display: flex;
+  height: 100%;
+}
+
+.slide {
+  position: relative;
+  width: 360px;
+  height: 100%;
+  padding: 10px;
+}
+
+.slide div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+}
+
+.slide div img {
+  transform: scale(1.8);
+  will-change: transform;
+}
+
+.slide .title {
+  position: absolute;
+  bottom: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  color: #fff;
+  white-space: nowrap;
+  text-shadow: 2px 3px 5px rgba(255, 255, 255, 0.8);
+}
+
+/* ------------------------------
+   Mask Effect
+------------------------------- */
+.mask {
+  position: absolute;
+  left: 0;
+  bottom: -150px;
+  width: 100%;
+  height: 150px;
+  background: #000;
+  mask-image: linear-gradient(black, black), linear-gradient(black, black);
+  mask-size: 100% 100%, 400px 50px;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-composite: exclude;
+}
+
+/* ------------------------------
+   Small Image Section
+------------------------------- */
+.small-img-container {
+  position: absolute;
+  left: 50%;
+  bottom: 2%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: fit-content;
+  height: 200px;
+}
+
+.small-img-container .image-container {
+  width: 200px;
+  height: 100%;
+}
+
+.small-img-container .image-container div {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+}
+
+.small-img-container img {
+  transform: scale(1.8);
+}
+
+/* ------------------------------
+   Responsive (max-width: 800px)
+------------------------------- */
+@media (max-width: 800px) {
+  .loader {
+    font-size: 2rem;
+  }
+
+  .grid {
+    width: 150%;
+    height: 150%;
+    gap: 5px;
+  }
+
+  .grid .box {
+    border-radius: 4px;
+  }
+
+  .project h1 {
+    top: 5%;
+    font-size: 3rem;
+  }
+
+  .slide {
+    width: 300px;
+    padding: 8px;
+  }
+
+  .slide .title {
+    font-size: 1.2rem;
+    bottom: -80px;
+  }
+
+  .mask {
+    bottom: -140px;
+    height: 140px;
+    mask-size: 100% 100%, 200px 50px;
+  }
+
+  .small-img-container {
+    left: 20%;
+    height: 150px;
+    gap: 10px;
+  }
+
+  .small-img-container .image-container {
+    width: 150px;
+  }
+}
